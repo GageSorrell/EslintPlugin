@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "eslint_plugin",
+  "project_id": "1f612431-67bf-44cf-84a0-ea963d65faf5"
+}
