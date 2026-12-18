@@ -1,43 +1,85 @@
 {
     "name": "@sorrell/eslint-plugin",
-  "private": false,
-  "version": "1.0.0",
-  "description": "ESLint rules for general TypeScript development, effect-based projects, and React/Expo apps.",
-  "author": {
-    "email": "gage@sorrell.sh",
-    "name": "Gage Sorrell",
-    "url": "https://sorrell.sh"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/GageSorrell/EslintPlugin"
-  },
-  "readme": "https://github.com/GageSorrell/EslintPlugin/blob/Master/ReadMe.md",
-  "license": "MIT",
-  "bugs": {
-    "email": "gage@sorrell.sh",
-    "url": "https://github.com/GageSorrell/EslintPlugin/issues"
-  },
-  "workspaces": [
-    "./Application",
-    "./CodeExtension",
-    "./Documentation",
-    "./Package/*",
-    "./Plugin/*"
-  ],
-  "scripts": {},
-  "keywords": [
-    "eslint",
-    "plugin",
-    "eslint-plugin",
-    "sorrell",
-    "effect",
-    "react",
-    "react-native",
-    "expo"
-  ],
-  "type": "module",
-  "devDependencies": {
-    "typescript": "^7.0.2"
-  }
+    "private": false,
+    "version": "2.0.0",
+    "description": "ESLint rules for general TypeScript development, effect-based projects, and React/Expo apps.",
+    "main": "./Distribution/index.js",
+    "types": "./Distribution/index.d.ts",
+    "exports":
+    {
+        ".":
+        {
+            "types": "./Distribution/index.d.ts",
+            "import": "./Distribution/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files":
+    [
+        "Distribution"
+    ],
+    "keywords":
+    [
+        "eslint",
+        "eslintplugin",
+        "eslint-plugin",
+        "plugin",
+        "jsdoc",
+        "sorrell",
+        "lint",
+        "linter",
+        "effect",
+        "react",
+        "react-native",
+        "expo"
+    ],
+    "author":
+    {
+        "email": "gage@sorrell.sh",
+        "name": "Gage Sorrell",
+        "url": "https://sorrell.sh"
+    },
+    "homepage": "https://github.com/GageSorrell/EslintPlugin/blob/Master/ReadMe.md",
+    "bugs":
+    {
+        "email": "gage@sorrell.sh",
+        "url": "https://github.com/GageSorrell/EslintPlugin/issues"
+    },
+    "repository":
+    {
+        "type": "git",
+        "url": "git+https://github.com/GageSorrell/EslintPlugin.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "engines":
+    {
+        "node": "^20.19.0 || ^22.13.0 || >=24"
+    },
+    "scripts":
+    {
+        "build": "tsc -p ./tsconfig.json",
+        "prepack": "npm run build",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit -p ./tsconfig.json && tsc --noEmit -p ./tsconfig.test.json"
+    },
+    "peerDependencies":
+    {
+        "eslint": "^10.0.0"
+    },
+    "dependencies":
+    {
+        "minimatch": "^11.0.18"
+    },
+    "devDependencies":
+    {
+        "@sorrell/tsconfig": "2.1.0",
+        "@types/estree": "^1.0.11",
+        "@types/node": "26.6.12",
+        "@typescript-eslint/parser": "^8.76.0",
+        "@typescript/native": "npm:typescript@^7.1.2",
+        "eslint": "^10.17.0",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "vitest": "4.1.12"
+    }
 }
